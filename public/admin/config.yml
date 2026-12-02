@@ -2,6 +2,8 @@ backend:
   name: github
   repo: Clinton-Pase/FoodsystemsGuy
   branch: main
+  base_url: https://foodsystemsguy.vercel.app
+  auth_endpoint: api/auth
 
 local_backend: true
 
