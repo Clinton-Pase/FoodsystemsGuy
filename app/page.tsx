@@ -538,10 +538,9 @@ export default function Home() {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#9DBCB5]">
-            <p>
-              © {new Date().getFullYear()} The Food Systems Guy.
-              All rights reserved.
-            </p>
+          <p>
+  © 2026 The Food Systems Guy. All rights reserved.
+</p>
 
             <a href="#home">Back to top ↑</a>
           </div>
