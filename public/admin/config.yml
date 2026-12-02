@@ -1,0 +1,28 @@
+backend:
+  name: github
+  repo: Clinton-Pase/FoodsystemsGuy
+  branch: main
+
+local_backend: true
+
+publish_mode: editorial_workflow
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "articles"
+    label: "Articles"
+    label_singular: "Article"
+    folder: "content/articles"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Author", name: "author", widget: "string", default: "Michael Akinsete" }
+      - { label: "Category", name: "category", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Publication Date", name: "date", widget: "datetime" }
+      - { label: "Reading Time", name: "readTime", widget: "string", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Article Content", name: "body", widget: "markdown" }

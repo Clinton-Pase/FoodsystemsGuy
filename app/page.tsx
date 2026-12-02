@@ -1,6 +1,6 @@
 
 import Image from "next/image";
-import { insights } from "./data/insight"; 
+import { getAllArticles } from "./lib/article";
 import Link from "next/link";
 
 const navigation = [
@@ -62,6 +62,13 @@ const focusAreas = [
       "Connecting public policy, investment and economic opportunity to everyday realities.",
   },
 ];
+
+const insights = getAllArticles()
+  .slice(0, 3)
+  .map((article, index) => ({
+    ...article,
+    number: String(index + 1).padStart(2, "0"),
+  }));
 
 export default function Home() {
   return (
@@ -344,6 +351,19 @@ export default function Home() {
       </div>
     </Link>
   ))}
+</div>
+
+<div className="mt-12 flex justify-center">
+  <Link
+    href="/insights"
+    className="group inline-flex items-center gap-4 rounded-full border border-[#F4EDE1] px-8 py-4 text-sm font-medium transition-all duration-300 hover:border-[#ccf21f] hover:bg-[#ccf21f] hover:text-[#073638]"
+  >
+    View all insights
+
+    <span className="text-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+      ↗
+    </span>
+  </Link>
 </div>
       </section>
 
