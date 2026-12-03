@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
 
   const clientId = process.env.GITHUB_CLIENT_ID;
   const clientSecret = process.env.GITHUB_CLIENT_SECRET;
-  const siteUrl = process.env.SITE_URL;
+const siteUrl = "https://foodsystemsguy.vercel.app";
 
   if (!clientId || !clientSecret || !siteUrl) {
     return new NextResponse("OAuth configuration is missing.", {

@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 
 export async function GET(request: NextRequest) {
   const clientId = process.env.GITHUB_CLIENT_ID;
-  const siteUrl = process.env.SITE_URL;
+const siteUrl = "https://foodsystemsguy.vercel.app";
 
   if (!clientId || !siteUrl) {
     return NextResponse.json(

@@ -1,3 +1,4 @@
+
 backend:
   name: github
   repo: Clinton-Pase/FoodsystemsGuy
@@ -28,3 +29,88 @@ collections:
       - { label: "Reading Time", name: "readTime", widget: "string", required: false }
       - { label: "Cover Image", name: "image", widget: "image", required: false }
       - { label: "Article Content", name: "body", widget: "markdown" }
+
+  - name: "engagements"
+    label: "Engagements"
+    label_singular: "Engagement"
+    folder: "content/engagements"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    summary: "{{title}} — {{date}}"
+
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+
+      - label: "Event Name"
+        name: "event"
+        widget: "string"
+
+      - label: "Event Date"
+        name: "date"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - "Speaking Engagement"
+          - "Panel Discussion"
+          - "Conference"
+          - "Media Appearance"
+          - "Podcast"
+          - "Workshop"
+          - "Award"
+          - "Industry Event"
+          - "Other"
+
+      - label: "Role"
+        name: "role"
+        widget: "string"
+        required: false
+
+      - label: "Location"
+        name: "location"
+        widget: "string"
+
+      - label: "Organiser"
+        name: "organiser"
+        widget: "string"
+        required: false
+
+      - label: "Short Description"
+        name: "description"
+        widget: "text"
+
+      - label: "Cover Image"
+        name: "image"
+        widget: "image"
+
+      - label: "Photo Gallery"
+        name: "gallery"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Photo", name: "image", widget: "image" }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+
+      - label: "Media or Video URL"
+        name: "mediaUrl"
+        widget: "string"
+        required: false
+
+      - label: "Featured Engagement"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        required: false
+
+      - label: "Full Event Details"
+        name: "body"
+        widget: "markdown"
+        required: false
