@@ -1,38 +1,106 @@
 
 @import "tailwindcss";
 
+/* ========================================
+   BRAND DESIGN SYSTEM
+======================================== */
+
 :root {
-  --background: #073638;
-  --foreground: #f4ede1;
-  --accent: #9dbcb5;
-  --muted: #d3deda;
+  --cream: #F4EDE1;
+  --forest: #073638;
+  --tomato: #B84232;
+  --lime: #CCF21F;
+  --ivory: #FCF9F3;
+
+  --background: var(--cream);
+  --foreground: var(--forest);
+  --accent: var(--tomato);
+  --muted: #526863;
+
+  --heading-font: var(--font-bricolage), Arial, sans-serif;
+  --body-font: var(--font-montaser, var(--font-montserrat)), Arial, sans-serif;
 }
+
+/* ========================================
+   TAILWIND THEME
+======================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-muted: var(--muted);
-  --font-sans: var(--font-space-grotesk);
+
+  --color-cream: var(--cream);
+  --color-forest: var(--forest);
+  --color-tomato: var(--tomato);
+  --color-lime: var(--lime);
+  --color-ivory: var(--ivory);
+
+  --font-sans: var(--body-font);
+  --font-heading: var(--heading-font);
 }
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
 
 html {
   scroll-behavior: smooth;
-  background-color: #073638;
+  background-color: var(--cream);
 }
 
 body {
   margin: 0;
-  background-color: #073638;
-  color: #f4ede1;
-  font-family: var(--font-space-grotesk), Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--body-font);
+  font-weight: 400;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* ========================================
+   INTERACTIONS
+======================================== */
+
 ::selection {
-  background: #9dbcb5;
-  color: #073638;
+  background: var(--tomato);
+  color: var(--ivory);
 }
 
 a,
@@ -44,18 +112,43 @@ button {
   cursor: pointer;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--tomato);
+  outline-offset: 5px;
+}
+
 section {
   scroll-margin-top: 100px;
 }
 
+img {
+  max-width: 100%;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
@@ -63,12 +156,45 @@ section {
   animation: fade-up 0.8s ease-out both;
 }
 
+.fade-in {
+  animation: fade-in 0.8s ease-out both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .fade-up {
+  .fade-up,
+  .fade-in {
     animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
 }
