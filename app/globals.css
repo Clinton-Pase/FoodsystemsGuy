@@ -17,8 +17,8 @@
   --accent: var(--tomato);
   --muted: #526863;
 
-  --heading-font: var(--font-bricolage), Arial, sans-serif;
-  --body-font: var(--font-montaser, var(--font-montserrat)), Arial, sans-serif;
+ --heading-font: var(--font-bricolage), Arial, sans-serif;
+--body-font: var(--font-bricolage), Arial, sans-serif;
 }
 
 /* ========================================
