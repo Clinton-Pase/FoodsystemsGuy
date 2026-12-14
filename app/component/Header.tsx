@@ -170,20 +170,12 @@ export default function Header({
               onClick={() => setMenuOpen(false)}
               className="group flex items-center gap-5 border-b border-forest/15 py-5 transition-all duration-300 hover:border-tomato hover:pl-2 hover:text-tomato active:border-tomato active:pl-2 active:text-tomato focus-visible:text-tomato"
             >
-              <span className="text-xs font-medium tracking-widest text-tomato">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            
 
               <span className="flex-1 font-heading text-[clamp(2rem,8vw,3.5rem)] font-bold leading-none tracking-[-0.045em]">
                 {item.name}
               </span>
 
-              <span
-                aria-hidden="true"
-                className="text-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-active:-translate-y-1 group-active:translate-x-1"
-              >
-                ↗
-              </span>
             </a>
           ))}
         </nav>
